@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SAARTHI — Desktop Intelligence</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#020a14;--cy:#3df2ff;--cy2:#1aa7c4;--dim:#0b3a5c;--gold:#ffb53d;--red:#ff4136;--tx:#bfeaf5;--mut:#5f8fa3;--ok:#52ffb0;color-scheme:dark;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:#000;color:var(--tx);font:500 15px/1.4 Rajdhani,system-ui,sans-serif}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.app{position:absolute;left:0;top:0;width:1280px;height:760px;transform-origin:0 0;overflow:hidden;
+background:radial-gradient(700px 500px at 50% 48%,rgba(26,167,196,.22),transparent 70%),linear-gradient(rgba(61,242,255,.04) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(61,242,255,.04) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
+.app::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(0,0,0,.18) 3px 4px);box-shadow:inset 0 0 160px #000}
+.orb{font-family:Orbitron,sans-serif}
+.top{position:absolute;left:24px;right:24px;top:18px;height:50px;display:flex;align-items:center;gap:36px;border-bottom:1px solid rgba(61,242,255,.3)}
+.logo{display:flex;align-items:center;gap:12px}
+.logo i{width:30px;height:30px;border-radius:50%;border:2px solid var(--cy);box-shadow:0 0 14px var(--cy),inset 0 0 10px var(--cy);position:relative}
+.logo i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--cy);box-shadow:0 0 10px var(--cy)}
+.logo b{font:900 22px Orbitron;letter-spacing:.18em;color:#fff;text-shadow:0 0 14px var(--cy)}
+.nav{display:flex;gap:6px}
+.nav button{font:600 12px Orbitron;letter-spacing:.2em;padding:10px 16px;color:var(--mut);clip-path:polygon(8px 0,100% 0,calc(100% - 8px) 100%,0 100%)}
+.nav button:hover{color:var(--cy)}
+.nav button[aria-current]{background:rgba(61,242,255,.16);color:var(--cy)}
+.clock{margin-left:auto;text-align:right;font:700 20px Orbitron;color:var(--cy);text-shadow:0 0 10px var(--cy)}
+.clock small{display:block;font:500 12px Rajdhani;color:var(--mut);letter-spacing:.15em;text-shadow:none}
+.p{position:absolute;border:1px solid rgba(61,242,255,.22);background:linear-gradient(rgba(8,34,54,.72),rgba(3,14,26,.72));padding:16px}
+.p::before,.p::after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--cy)}
+.p::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.p::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+.h{font:700 12px Orbitron;letter-spacing:.24em;color:var(--cy);margin-bottom:12px;display:flex;justify-content:space-between}
+.h em{font-style:normal;color:var(--gold)}
+/* left */
+.left{left:24px;top:84px;width:290px;height:650px;display:flex;flex-direction:column;gap:14px}
+.gs{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;text-align:center}
+.g{position:relative}
+.g svg{width:100%;transform:rotate(-90deg)}
+.g circle{fill:none;stroke-width:7}
+.g .bg{stroke:var(--dim)}
+.g .fg{stroke:var(--cy);stroke-linecap:round;filter:drop-shadow(0 0 4px var(--cy));transition:stroke-dashoffset .8s}
+.g b{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);font:700 14px Orbitron;color:#fff}
+.g span{font:600 11px Orbitron;letter-spacing:.15em;color:var(--mut)}
+.rd{display:grid;gap:9px}
+.rd div{display:flex;justify-content:space-between;border-bottom:1px dashed rgba(61,242,255,.18);padding-bottom:5px}
+.rd span{color:var(--mut);letter-spacing:.1em}
+.rd b{font-weight:600;color:var(--cy)}
+.rd b.bad{color:var(--gold)}
+.big{font:900 40px Orbitron;color:#fff;text-shadow:0 0 16px var(--cy);letter-spacing:.04em}
+.sub{color:var(--mut);letter-spacing:.2em;font-size:13px}
+/* center */
+.cn{left:330px;top:84px;width:520px;height:650px;border:0;background:none;padding:0}
+.cn::before,.cn::after{display:none}
+#cv{position:absolute;left:0;top:0;width:520px;height:560px}
+.ttl{position:absolute;top:8px;width:100%;text-align:center;font:700 12px Orbitron;letter-spacing:.4em;color:var(--cy)}
+.ctl{position:absolute;bottom:6px;left:0;right:0;display:flex;justify-content:center;gap:14px}
+.ctl button{font:700 12px Orbitron;letter-spacing:.18em;padding:12px 22px;border:1px solid var(--cy2);color:var(--cy);background:rgba(8,34,54,.7);clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.ctl button:hover{background:rgba(61,242,255,.18)}
+.ctl button[aria-pressed="true"]{background:var(--cy);color:#00222b;box-shadow:0 0 18px var(--cy)}
+.ctl .call[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+/* right */
+.right{left:866px;top:84px;width:390px;height:650px;display:flex;flex-direction:column;padding:16px 0 0}
+.right .h{padding:0 16px}
+.log{flex:1;overflow-y:auto;padding:4px 16px;display:flex;flex-direction:column;gap:10px;min-height:0}
+.log::-webkit-scrollbar{width:4px}.log::-webkit-scrollbar-thumb{background:var(--cy2)}
+.m{padding:9px 13px;max-width:86%;font-size:16px;line-height:1.35}
+.m.bot{border-left:3px solid var(--cy);background:rgba(61,242,255,.07);align-self:flex-start}
+.m.me{border-right:3px solid var(--gold);background:rgba(255,181,61,.1);color:#ffe7bd;align-self:flex-end}
+.sys{align-self:center;font:500 11px Orbitron;letter-spacing:.15em;color:var(--mut)}
+.chips{padding:8px 16px 0;display:flex;gap:6px;flex-wrap:wrap}
+.chips button{font-size:13px;padding:3px 10px;border:1px solid var(--dim);color:var(--mut)}
+.chips button:hover{border-color:var(--cy);color:var(--cy)}
+.in{display:flex;gap:8px;padding:12px 16px 16px;border-top:1px solid rgba(61,242,255,.2);margin-top:10px}
+.in input{flex:1;min-width:0;background:rgba(0,20,34,.8);border:1px solid var(--cy2);color:#fff;padding:10px 12px;font:500 16px Rajdhani}
+.in input::placeholder{color:var(--mut)}
+.in button{padding:0 16px;background:var(--cy);color:#00222b;font:900 12px Orbitron;letter-spacing:.15em}
+.in button:hover{box-shadow:0 0 14px var(--cy)}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="logo"><i></i><b>SAARTHI</b></div>
+    <nav class="nav"><button aria-current="page">NEURAL</button><button>ORBIT</button><button>MEMORY</button><button>SETTINGS</button></nav>
+    <div class="clock"><span id="tm">--:--</span><small id="dt"></small></div>
+  </header>
+
+  <section class="p left">
+    <div><div class="big" id="bt">--:--</div><div class="sub">DESKTOP AI ASSISTANT</div></div>
+    <div class="gs">
+      <div class="g"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="32"/><circle class="fg" id="g1" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="16"/></svg><b id="v1">92</b><span>PWR</span></div>
+      <div class="g"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="32"/><circle class="fg" id="g2" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="100"/></svg><b id="v2">50</b><span>CPU</span></div>
+      <div class="g"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="32"/><circle class="fg" id="g3" cx="40" cy="40" r="32" stroke-dasharray="201" stroke-dashoffset="40"/></svg><b id="v3">79</b><span>RAM</span></div>
+    </div>
+    <div class="h" style="margin:4px 0 0">DIAGNOSTICS<em>LIVE</em></div>
+    <div class="rd">
+      <div><span>BATTERY</span><b id="battery">92% · ON BATTERY</b></div>
+      <div><span>NETWORK</span><b class="bad" id="network">OFFLINE</b></div>
+      <div><span>ASSISTANT</span><b id="assistantStatus">READY</b></div>
+      <div><span>VOICE</span><b id="rv">OFF</b></div>
+      <div><span>CAMERA</span><b id="rc">OFF</b></div>
+      <div><span>GESTURE</span><b id="gestureStatus">STANDBY</b></div>
+    </div>
+  </section>
+
+  <section class="p cn">
+    <div class="ttl" id="ttl">CORE ONLINE</div>
+    <canvas id="cv"></canvas>
+    <div class="ctl">
+      <button id="bv" aria-pressed="false">VOICE</button>
+      <button id="bk" class="call" aria-pressed="false">CALL</button>
+      <button id="bc" aria-pressed="false">CAMERA</button>
+    </div>
+  </section>
+
+  <section class="p right">
+    <div class="h">UPLINK.COMM<em id="stt">READY</em></div>
+    <div class="log" id="log"></div>
+    <div class="chips" id="chips"><button>YouTube pe hindi song chalao</button><button>Time kya hua?</button><button>Battery check karo</button></div>
+    <form class="in" id="f" onsubmit="return false"><input id="q" placeholder="Enter query…" autocomplete="off" aria-label="Message"><button>SEND</button></form>
+  </section>
+</div>
+<script src="qrc:///qtwebchannel/qwebchannel.js"></script>
+<script>
+const $=id=>document.getElementById(id),log=$('log');
+function fit(){const s=Math.min(innerWidth/1280,innerHeight/760),a=$('app');a.style.transform='scale('+s+')';a.style.left=(innerWidth-1280*s)/2+'px';a.style.top=(innerHeight-760*s)/2+'px'}
+fit();addEventListener('resize',fit);
+function tick(){const d=new Date(),t=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('tm').textContent=t;$('bt').textContent=t;$('dt').textContent=d.toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}).toUpperCase()}
+tick();setInterval(tick,1000);
+function setG(n,v){$('g'+n).style.strokeDashoffset=201*(1-v/100);$('v'+n).textContent=v}
+setG(1,92);function jig(){setG(2,Math.round(35+Math.random()*30));setG(3,Math.round(72+Math.random()*12))}jig();setInterval(jig,3000);
+function add(t,c){const m=document.createElement('div');m.className=c==='sys'?'sys':'m '+c;m.textContent=t;log.appendChild(m);log.scrollTop=log.scrollHeight}
+function reply(q){const s=q.toLowerCase();
+ if(/youtube|song|gana/.test(s))return 'Theek hai, YouTube pe Hindi songs khol raha hoon.';
+ if(/time|samay|baje/.test(s))return 'Abhi '+new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})+' ho raha hai.';
+ if(/battery/.test(s))return 'Battery 92% pe hai, laptop battery mode mein chal raha hai.';
+ if(/hey|hello|hi\b|namaste/.test(s))return 'Hey! Kaise ho? Kuch kaam ya gupshup?';
+ return 'Samajh gaya. Thoda aur detail do, main turant kar deta hoon.'}
+let busy=false;
+function send(t){t=t.trim();if(!t)return;$('chips').style.display='none';$('q').value='';busy=true;$('stt').textContent='PROCESSING';$('ttl').textContent='ANALYZING…';if(window.saarthiBridge){window.saarthiBridge.submitMessage(t);return;}add(t,'me');setTimeout(()=>{add(reply(t),'bot');busy=false;$('stt').textContent='READY';$('ttl').textContent='CORE ONLINE'},1100)}
+$('f').onsubmit=e=>{e.preventDefault();send($('q').value)};
+document.querySelectorAll('#chips button').forEach(b=>b.onclick=()=>send(b.textContent));
+function tg(id,fn){const b=$(id);b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);fn(on)}}
+tg('bv',on=>{$('rv').textContent=on?'LISTENING':'OFF';add(on?'VOICE ON':'VOICE OFF','sys');if(window.saarthiBridge)window.saarthiBridge.requestMic(on)});
+tg('bc',on=>{$('rc').textContent=on?'ACTIVE':'OFF';add(on?'CAMERA ON':'CAMERA OFF','sys');if(window.saarthiBridge)window.saarthiBridge.requestCamera(on)});
+tg('bk',on=>{$('bk').textContent=on?'END CALL':'CALL';add(on?'CALL MODE ON':'CALL MODE OFF','sys');if(window.saarthiBridge)window.saarthiBridge.requestMic(on)});
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.nav button').forEach(x=>x.removeAttribute('aria-current'));b.setAttribute('aria-current','page');const n=b.textContent.trim();if(n==='ORBIT'){if(window.saarthiBridge)window.saarthiBridge.requestTheme();else{const hues=[186,266,151,38,350];window._saarthiThemeIndex=((window._saarthiThemeIndex||0)+1)%hues.length;window.SAARTHI?.setTheme(hues[window._saarthiThemeIndex]);}}if(n==='SETTINGS'&&window.saarthiBridge)window.saarthiBridge.requestSettings();if(n==='MEMORY')$('q').focus()});
+addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}});
+add('SYSTEMS ONLINE','sys');add('Hey! Kya chal raha hai? Kuch help chahiye ya bas gupshup karna hai?','bot');
+// arc reactor
+const cv=$('cv'),x=cv.getContext('2d'),D=devicePixelRatio||1;cv.width=520*D;cv.height=560*D;x.scale(D,D);
+const cx=260,cy=280,G='255,181,61';let C='61,242,255',a=0,lvl=0;
+function ring(r,w,col,al,dash,rot){x.save();x.translate(cx,cy);x.rotate(rot);x.lineWidth=w;x.strokeStyle='rgba('+col+','+al+')';x.setLineDash(dash||[]);x.beginPath();x.arc(0,0,r,0,6.2832);x.stroke();x.restore()}
+function arcs(r,w,n,gap,col,al,rot){x.save();x.translate(cx,cy);x.rotate(rot);x.lineWidth=w;x.strokeStyle='rgba('+col+','+al+')';const s=6.2832/n;for(let i=0;i<n;i++){x.beginPath();x.arc(0,0,r,i*s+gap,(i+1)*s-gap);x.stroke()}x.restore()}
+function draw(){
+ x.clearRect(0,0,520,560);a+=.006;lvl+=((busy?1:.25)-lvl)*.05;
+ const g=x.createRadialGradient(cx,cy,10,cx,cy,200);g.addColorStop(0,'rgba('+C+','+(.45+lvl*.25)+')');g.addColorStop(.35,'rgba('+C+',.12)');g.addColorStop(1,'rgba('+C+',0)');x.fillStyle=g;x.fillRect(0,0,520,560);
+ // tick ring
+ x.save();x.translate(cx,cy);x.rotate(a*.5);for(let i=0;i<120;i++){const t=i%10===0,l=t?14:7;x.strokeStyle='rgba('+C+','+(t?.9:.4)+')';x.lineWidth=t?2:1;x.beginPath();x.moveTo(0,-232);x.lineTo(0,-232+l);x.stroke();x.rotate(6.2832/120)}x.restore();
+ ring(212,1,C,.5,[2,6],-a*.8);
+ arcs(190,5,3,.25,G,.85,a*1.4);
+ arcs(166,2,12,.08,C,.7,-a);
+ // audio bars
+ x.save();x.translate(cx,cy);for(let i=0;i<72;i++){const h=8+(Math.sin(a*14+i*.7)*.5+.5)*(14+lvl*40)*(Math.sin(i*.35+a*3)*.4+.6);x.rotate(6.2832/72);x.strokeStyle='rgba('+C+',.85)';x.lineWidth=3;x.beginPath();x.moveTo(0,-104);x.lineTo(0,-104-h);x.stroke()}x.restore();
+ ring(98,3,C,.9,[],0);ring(88,1.5,G,.8,[10,6],a*2);
+ // triangle core
+ x.save();x.translate(cx,cy);x.rotate(a*.7);x.strokeStyle='rgba('+C+',1)';x.lineWidth=2;x.shadowColor='rgb('+C+')';x.shadowBlur=18;
+ for(let k=0;k<2;k++){x.rotate(Math.PI/3*k);x.beginPath();for(let i=0;i<3;i++){const t=i*2.0944-1.5708;x.lineTo(Math.cos(t)*64,Math.sin(t)*64)}x.closePath();x.stroke()}x.restore();
+ const c=x.createRadialGradient(cx,cy,0,cx,cy,44);c.addColorStop(0,'#fff');c.addColorStop(.4,'rgba('+C+',.95)');c.addColorStop(1,'rgba('+C+',0)');x.fillStyle=c;x.beginPath();x.arc(cx,cy,44,0,6.2832);x.fill();
+ requestAnimationFrame(draw)}
+draw();
+
+// Python <-> dashboard bridge. The page keeps the exact reference HTML/CSS layout.
+let qtBridge = null;
+function setupSaarthiBridge(){
+  if(typeof QWebChannel==='undefined'||typeof qt==='undefined'||!qt.webChannelTransport){setTimeout(setupSaarthiBridge,100);return;}
+  new QWebChannel(qt.webChannelTransport, channel=>{qtBridge=channel.objects.saarthi;window.saarthiBridge=qtBridge;});
+}
+setupSaarthiBridge();
+document.querySelector('.right .h').addEventListener('contextmenu',e=>{e.preventDefault();if(window.saarthiBridge)window.saarthiBridge.requestClear()});
+document.querySelector('.logo').addEventListener('dblclick',()=>{if(window.saarthiBridge)window.saarthiBridge.requestExit()});
+
+window.SAARTHI={
+  addMessage:(role,message)=>{add(message,role==='user'?'me':role==='system'?'sys':'bot');if(role==='assistant'){busy=false;$('stt').textContent='READY';$('ttl').textContent='CORE ONLINE';}else if(role==='user'){busy=true;$('stt').textContent='PROCESSING';$('ttl').textContent='ANALYZING…';}},
+  clearMessages:()=>{log.innerHTML='';add('CONVERSATION CLEARED','sys');$('chips').style.display='flex';},
+  setMic:(on)=>{$('bv').setAttribute('aria-pressed',String(!!on));$('rv').textContent=on?'LISTENING':'OFF';},
+  setCall:(on)=>{$('bk').setAttribute('aria-pressed',String(!!on));$('bk').textContent=on?'END CALL':'CALL';},
+  setMicLabel:(text)=>{$('bv').textContent=String(text||'VOICE');},
+  setCallLabel:(text)=>{$('bk').textContent=String(text||'CALL');},
+  setCamera:(on)=>{$('bc').setAttribute('aria-pressed',String(!!on));$('rc').textContent=on?'ACTIVE':'OFF';},
+  setStatus:(text)=>{$('stt').textContent=String(text||'READY').toUpperCase();},
+  noop:()=>{},
+  setCoreTitle:(text)=>{$('ttl').textContent=String(text||'CORE ONLINE').toUpperCase();},
+  setProvider:(text)=>{if(text&&text!=='LLM: OFFLINE')$('stt').textContent=String(text).toUpperCase();},
+  setVoice:(text)=>{if(text)$('rv').textContent=String(text).toUpperCase();},
+  setAssistant:(text)=>{if(text){const state=String(text).toUpperCase();busy=['THINKING','SPEAKING','LISTENING'].includes(state);}},
+  setAssistantStatus:(text)=>{if(text)$('assistantStatus').textContent=String(text).toUpperCase();},
+  setMetrics:(battery,cpu,ram,network)=>{if(battery!==null&&battery!==undefined){$('battery').textContent=String(battery)+'%';setG(1,Number(battery)||0);}if(cpu!==null&&cpu!==undefined)setG(2,Number(cpu)||0);if(ram!==null&&ram!==undefined)setG(3,Number(ram)||0);if(network){$('network').textContent=String(network);$('network').classList.remove('bad');}},
+  setGesture:(present,zoom,hue)=>{$('gestureStatus').textContent=present?'HAND DETECTED':'STANDBY';window._saarthiGesture={present:!!present,zoom:Number(zoom)||1,hue:Number(hue)||0};},
+  setGestureStatus:(text)=>{$('gestureStatus').textContent=String(text||'STANDBY').toUpperCase();},
+  setTheme:(hue)=>{const h=((Number(hue)||186)%360+360)%360;document.documentElement.style.setProperty('--cy',`hsl(${h},100%,62%)`);const c=(1-Math.abs(2*.62-1));const x=c*(1-Math.abs((h/60)%2-1));const m=.62-c/2;let rgb;if(h<60)rgb=[c,x,0];else if(h<120)rgb=[x,c,0];else if(h<180)rgb=[0,c,x];else if(h<240)rgb=[0,x,c];else if(h<300)rgb=[x,0,c];else rgb=[c,0,x];C=rgb.map(v=>Math.round((v+m)*255)).join(',');},
+  focusInput:()=>{$('q').focus();}
+};
+
+</script>
+</body>
+</html>
